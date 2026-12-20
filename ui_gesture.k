@@ -1,7 +1,7 @@
 namespace ui_gesture;
 
 import std;
-import .internal.core;
+import .internal.ui_gesture_core;
 
 struct GestureConfig {
     drag_threshold: i64 = 12,
@@ -26,9 +26,9 @@ fn recognize(spec: GestureConfig&, dx: i64, dy: i64, duration_ms: i64) -> Gestur
     if duration_ms < 0 || spec.drag_threshold <= 0 || spec.long_press_ms <= 0 {
         return GestureResult { ok: false, rc: 1, .. };
     }
-    let dist = core::manhattan(dx, dy);
+    let dist = ui_gesture_core::manhattan(dx, dy);
     if dist >= spec.drag_threshold {
-        let kind = if core::abs_i64(dx) >= core::abs_i64(dy) { 3 } else { 4 };
+        let kind = if ui_gesture_core::abs_i64(dx) >= ui_gesture_core::abs_i64(dy) { 3 } else { 4 };
         return GestureResult { ok: true, rc: 0, kind: kind, distance: dist };
     }
     let kind = if duration_ms >= spec.long_press_ms { 2 } else { 1 };

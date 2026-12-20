@@ -1,4 +1,4 @@
-namespace core;
+namespace ui_gesture_core;
 
 fn abs_i64(v: i64) -> i64 {
     return if v < 0 { -v } else { v };
