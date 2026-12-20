@@ -1,0 +1,8 @@
+{
+  "scope": "指针手势识别状态机，依据位移向量与持续时间区分点击、长按与四向滑动手势，拒绝负时长样本。",
+  "domain": "水平/垂直位移与按压时长组合共 48 组手势分类验证。",
+  "mutant": [
+    "    if dist >= spec.drag_threshold {",
+    "    if dist >= spec.drag_threshold + 100 {"
+  ]
+}
