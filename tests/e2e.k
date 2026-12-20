@@ -12,5 +12,8 @@ fn main() {
 
     let lp = ui_gesture::recognize(cfg, 2, 1, 600);
     assert(lp.ok && lp.kind == 2);
+    assert(ui_gesture::gesture_diagnostic(0) == "ok");
+    assert(ui_gesture::gesture_diagnostic(1) == "invalid_gesture_input");
+    assert(ui_gesture::gesture_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
