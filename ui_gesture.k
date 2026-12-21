@@ -15,14 +15,14 @@ struct GestureResult {
     distance: i64  = 0,
 }
 
-fn gesture_diagnostic(rc: i64) -> const u8[:] {
+inline fn gesture_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_gesture_input"; }
     return "unknown_error";
 }
 
 // kind: 1=tap, 2=long_press, 3=swipe_h, 4=swipe_v
-fn recognize(spec: GestureConfig&, dx: i64, dy: i64, duration_ms: i64) -> GestureResult {
+inline fn recognize(spec: GestureConfig&, dx: i64, dy: i64, duration_ms: i64) -> GestureResult {
     if duration_ms < 0 || spec.drag_threshold <= 0 || spec.long_press_ms <= 0 {
         return GestureResult { ok: false, rc: 1, .. };
     }
